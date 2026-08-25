@@ -13,8 +13,8 @@
 /* ============================================================
    CONFIGURAÇÃO · BLOCO 1
    ============================================================ */
-var PIXEL_ID    = '1362604455287759';
-var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/GDVviUEQV7vi5vKVVdyV/webhook-trigger/Xnq2Kxs7WHtXHPzVy9BV';
+var PIXEL_ID    = 'PIXEL_ID_AQUI';                /* substituir */
+var WEBHOOK_URL = 'WEBHOOK_URL_AQUI';             /* substituir */
 var ORIGEM      = 'Simulador NewBroker Master';
 var PREFIXO_PAIS = '351';
 var CHAVE_UNICA = 'diag_newbrokermaster';
@@ -539,16 +539,6 @@ select{appearance:none;
       <p class="msg-erro">Indique um e-mail válido.</p>
     </div>
 
-    <div class="campo" data-c="avaliacao">
-      <span class="rot" id="r-avaliacao">Quer marcar uma avaliação gratuita do imóvel?</span>
-      <div class="opcoes" role="group" aria-labelledby="r-avaliacao" data-grupo="avaliacao">
-        <button type="button" class="op" aria-pressed="false" data-v="Sim, quero marcar">Sim, quero marcar</button>
-        <button type="button" class="op" aria-pressed="false" data-v="Talvez, primeiro quero saber mais">Talvez, primeiro quero saber mais</button>
-        <button type="button" class="op" aria-pressed="false" data-v="Não, só queria o diagnóstico">Não, só queria o diagnóstico</button>
-      </div>
-      <p class="msg-erro">Escolha uma opção.</p>
-    </div>
-
     <div class="campo" data-c="rgpd">
       <div class="consent">
         <input type="checkbox" id="i-rgpd">
@@ -729,7 +719,6 @@ function validar(){
     req('tel', (tel.replace(/\D/g,'')).length >= 9); A.tel = tel;
     var em = document.getElementById('i-email').value.trim();
     req('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)); A.email = em;
-    req('avaliacao', !!A.avaliacao);
     var rgpd = document.getElementById('i-rgpd').checked;
     req('rgpd', rgpd); A.rgpd = rgpd;
   }
@@ -924,7 +913,6 @@ function enviarWebhook(tel, first, last, D, eventId){
     estado_atual: A.ocupacao || '',
     ja_no_mercado: A.mercado || '',
     tempo_no_mercado: A.tempomercado || 'Não aplicável',
-    quer_avaliacao: A.avaliacao || '',
 
     /* diagnóstico */
     score_documentacao: D.doc,
